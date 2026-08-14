@@ -1,26 +1,436 @@
+/*@import "tailwindcss";*/
+/*@import "tw-animate-css";*/
+/*@import "shadcn/tailwind.css";*/
+
+/*@custom-variant dark (&:is(.dark *));*/
+
+/*@theme inline {*/
+/*  --color-background: var(--background);*/
+/*  --color-foreground: var(--foreground);*/
+/*  --font-sans: var(--font-sans);*/
+/*  --font-mono: var(--font-geist-mono);*/
+/*  --font-heading: var(--font-sans);*/
+/*  --color-sidebar-ring: var(--sidebar-ring);*/
+/*  --color-sidebar-border: var(--sidebar-border);*/
+/*  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);*/
+/*  --color-sidebar-accent: var(--sidebar-accent);*/
+/*  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);*/
+/*  --color-sidebar-primary: var(--sidebar-primary);*/
+/*  --color-sidebar-foreground: var(--sidebar-foreground);*/
+/*  --color-sidebar: var(--sidebar);*/
+/*  --color-chart-5: var(--chart-5);*/
+/*  --color-chart-4: var(--chart-4);*/
+/*  --color-chart-3: var(--chart-3);*/
+/*  --color-chart-2: var(--chart-2);*/
+/*  --color-chart-1: var(--chart-1);*/
+/*  --color-ring: var(--ring);*/
+/*  --color-input: var(--input);*/
+/*  --color-border: var(--border);*/
+/*  --color-destructive: var(--destructive);*/
+/*  --color-accent-foreground: var(--accent-foreground);*/
+/*  --color-accent: var(--accent);*/
+/*  --color-muted-foreground: var(--muted-foreground);*/
+/*  --color-muted: var(--muted);*/
+/*  --color-secondary-foreground: var(--secondary-foreground);*/
+/*  --color-secondary: var(--secondary);*/
+/*  --color-primary-foreground: var(--primary-foreground);*/
+/*  --color-primary: var(--primary);*/
+/*  --color-popover-foreground: var(--popover-foreground);*/
+/*  --color-popover: var(--popover);*/
+/*  --color-card-foreground: var(--card-foreground);*/
+/*  --color-card: var(--card);*/
+/*  --radius-sm: calc(var(--radius) * 0.6);*/
+/*  --radius-md: calc(var(--radius) * 0.8);*/
+/*  --radius-lg: var(--radius);*/
+/*  --radius-xl: calc(var(--radius) * 1.4);*/
+/*  --radius-2xl: calc(var(--radius) * 1.8);*/
+/*  --radius-3xl: calc(var(--radius) * 2.2);*/
+/*  --radius-4xl: calc(var(--radius) * 2.6);*/
+/*}*/
+
+/*:root {*/
+/*  --background: oklch(1 0 0);*/
+/*  --foreground: oklch(0.145 0 0);*/
+/*  --card: oklch(1 0 0);*/
+/*  --card-foreground: oklch(0.145 0 0);*/
+/*  --popover: oklch(1 0 0);*/
+/*  --popover-foreground: oklch(0.145 0 0);*/
+/*  --primary: oklch(0.205 0 0);*/
+/*  --primary-foreground: oklch(0.985 0 0);*/
+/*  --secondary: oklch(0.97 0 0);*/
+/*  --secondary-foreground: oklch(0.205 0 0);*/
+/*  --muted: oklch(0.97 0 0);*/
+/*  --muted-foreground: oklch(0.556 0 0);*/
+/*  --accent: oklch(0.97 0 0);*/
+/*  --accent-foreground: oklch(0.205 0 0);*/
+/*  --destructive: oklch(0.577 0.245 27.325);*/
+/*  --border: oklch(0.922 0 0);*/
+/*  --input: oklch(0.922 0 0);*/
+/*  --ring: oklch(0.708 0 0);*/
+/*  --chart-1: oklch(0.87 0 0);*/
+/*  --chart-2: oklch(0.556 0 0);*/
+/*  --chart-3: oklch(0.439 0 0);*/
+/*  --chart-4: oklch(0.371 0 0);*/
+/*  --chart-5: oklch(0.269 0 0);*/
+/*  --radius: 0.625rem;*/
+/*  --sidebar: oklch(0.985 0 0);*/
+/*  --sidebar-foreground: oklch(0.145 0 0);*/
+/*  --sidebar-primary: oklch(0.205 0 0);*/
+/*  --sidebar-primary-foreground: oklch(0.985 0 0);*/
+/*  --sidebar-accent: oklch(0.97 0 0);*/
+/*  --sidebar-accent-foreground: oklch(0.205 0 0);*/
+/*  --sidebar-border: oklch(0.922 0 0);*/
+/*  --sidebar-ring: oklch(0.708 0 0);*/
+/*}*/
+
+/*.dark {*/
+/*  --background: oklch(0.145 0 0);*/
+/*  --foreground: oklch(0.985 0 0);*/
+/*  --card: oklch(0.205 0 0);*/
+/*  --card-foreground: oklch(0.985 0 0);*/
+/*  --popover: oklch(0.205 0 0);*/
+/*  --popover-foreground: oklch(0.985 0 0);*/
+/*  --primary: oklch(0.922 0 0);*/
+/*  --primary-foreground: oklch(0.205 0 0);*/
+/*  --secondary: oklch(0.269 0 0);*/
+/*  --secondary-foreground: oklch(0.985 0 0);*/
+/*  --muted: oklch(0.269 0 0);*/
+/*  --muted-foreground: oklch(0.708 0 0);*/
+/*  --accent: oklch(0.269 0 0);*/
+/*  --accent-foreground: oklch(0.985 0 0);*/
+/*  --destructive: oklch(0.704 0.191 22.216);*/
+/*  --border: oklch(1 0 0 / 10%);*/
+/*  --input: oklch(1 0 0 / 15%);*/
+/*  --ring: oklch(0.556 0 0);*/
+/*  --chart-1: oklch(0.87 0 0);*/
+/*  --chart-2: oklch(0.556 0 0);*/
+/*  --chart-3: oklch(0.439 0 0);*/
+/*  --chart-4: oklch(0.371 0 0);*/
+/*  --chart-5: oklch(0.269 0 0);*/
+/*  --sidebar: oklch(0.205 0 0);*/
+/*  --sidebar-foreground: oklch(0.985 0 0);*/
+/*  --sidebar-primary: oklch(0.488 0.243 264.376);*/
+/*  --sidebar-primary-foreground: oklch(0.985 0 0);*/
+/*  --sidebar-accent: oklch(0.269 0 0);*/
+/*  --sidebar-accent-foreground: oklch(0.985 0 0);*/
+/*  --sidebar-border: oklch(1 0 0 / 10%);*/
+/*  --sidebar-ring: oklch(0.556 0 0);*/
+/*}*/
+
+/*@layer base {*/
+/*  * {*/
+/*    @apply border-border outline-ring/50;*/
+/*  }*/
+/*  body {*/
+/*    @apply bg-background text-foreground;*/
+/*  }*/
+/*  html {*/
+/*    @apply font-sans;*/
+/*  }*/
+/*}*/
+/*@import "tailwindcss";*/
+/*@import "tw-animate-css";*/
+
+/*@custom-variant dark (&:is(.dark *));*/
+
+/*@theme inline {*/
+/*  --color-background: var(--background);*/
+/*  --color-foreground: var(--foreground);*/
+/*  --font-sans: var(--font-space-grotesk);*/
+/*  --font-mono: var(--font-geist-mono);*/
+/*  --font-heading: var(--font-space-grotesk);*/
+/*  --color-navy: #050A14;*/
+/*  --color-cream: #F4F1EA;*/
+/*  --color-electric: #3B6CFF;*/
+/*}*/
+
+/*:root {*/
+/*  --background: #050A14;*/
+/*  --foreground: #F4F1EA;*/
+/*  --card: rgba(244, 241, 234, 0.05);*/
+/*  --card-foreground: #F4F1EA;*/
+/*  --popover: #050A14;*/
+/*  --popover-foreground: #F4F1EA;*/
+/*  --primary: #3B6CFF;*/
+/*  --primary-foreground: #F4F1EA;*/
+/*  --secondary: #F4F1EA;*/
+/*  --secondary-foreground: #050A14;*/
+/*  --muted: rgba(244, 241, 234, 0.1);*/
+/*  --muted-foreground: rgba(244, 241, 234, 0.6);*/
+/*  --accent: #3B6CFF;*/
+/*  --accent-foreground: #F4F1EA;*/
+/*  --border: rgba(244, 241, 234, 0.1);*/
+/*  --input: rgba(244, 241, 234, 0.15);*/
+/*  --ring: #3B6CFF;*/
+/*  --radius: 0.625rem;*/
+/*}*/
+
+/*@layer base {*/
+/*  body {*/
+/*    background-color: #050A14;*/
+/*    color: #F4F1EA;*/
+/*    cursor: none;*/
+/*  }*/
+/*  html {*/
+/*    font-family: var(--font-space-grotesk), sans-serif;*/
+/*    scroll-behavior: auto;*/
+/*  }*/
+/*  a, button {*/
+/*    cursor: none;*/
+/*  }*/
+/*}*/
+
+/*::-webkit-scrollbar {*/
+/*  width: 6px;*/
+/*}*/
+/*::-webkit-scrollbar-track {*/
+/*  background: #050A14;*/
+/*}*/
+/*::-webkit-scrollbar-thumb {*/
+/*  background: rgba(59, 108, 255, 0.4);*/
+/*  border-radius: 3px;*/
+/*}*/
+/*::-webkit-scrollbar-thumb:hover {*/
+/*  background: rgba(59, 108, 255, 0.7);*/
+/*}*/
+/*::selection {*/
+/*  background: rgba(59, 108, 255, 0.3);*/
+/*  color: #F4F1EA;*/
+/*}*/
+
+
+/*@import "tailwindcss";*/
+
+/*@theme inline {*/
+/*    --font-sans: var(--font-space-grotesk);*/
+/*    --color-void: #030508;*/
+/*    --color-plasma: #E8E4DC;*/
+/*    --color-cyan: #00F0FF;*/
+/*    --color-magenta: #FF006E;*/
+/*    --color-gold: #FFD700;*/
+/*    --color-java: #E76F00;*/
+/*    --color-spring: #6DB33F;*/
+/*}*/
+
+/*html, body {*/
+/*    background: #030508;*/
+/*    color: #E8E4DC;*/
+/*    font-family: var(--font-space-grotesk), sans-serif;*/
+/*    overflow-x: hidden;*/
+/*}*/
+
+/*::selection {*/
+/*    background: rgba(0, 240, 255, 0.3);*/
+/*    color: #E8E4DC;*/
+/*}*/
+
+/*::-webkit-scrollbar {*/
+/*    width: 4px;*/
+/*}*/
+/*::-webkit-scrollbar-track {*/
+/*    background: #030508;*/
+/*}*/
+/*::-webkit-scrollbar-thumb {*/
+/*    background: rgba(0, 240, 255, 0.3);*/
+/*    border-radius: 2px;*/
+/*}*/
+
+/*@layer base {*/
+/*    body {*/
+/*        background-color: #050A14;*/
+/*        color: #F4F1EA;*/
+/*        cursor: none;*/
+/*    }*/
+/*    html {*/
+/*        font-family: var(--font-space-grotesk), sans-serif;*/
+/*        scroll-behavior: auto;*/
+/*    }*/
+/*    a, button {*/
+/*        cursor: none;*/
+/*    }*/
+/*}*/
+
+/*@keyframes floatOrb {*/
+/*    0% { transform: translate(0, 0) rotate(0deg); }*/
+/*    100% { transform: translate(20px, -30px) rotate(3deg); }*/
+/*}*/
+
+
+/*@import "tailwindcss";*/
+
+/*!**/
+/*  Design system — "Neural Cascade"*/
+/*  Bold/maximalist: saturated signal colors against near-black,*/
+/*  a loud display face for identity, mono for data/labels.*/
+/**!*/
+/*@theme inline {*/
+/*    --font-sans: var(--font-inter);*/
+/*    --font-display: var(--font-bricolage);*/
+/*    --font-mono: var(--font-jetbrains-mono);*/
+
+/*    --color-void: #07030f;*/
+/*    --color-panel: #140b2e;*/
+/*    --color-ink: #f6f3ff;*/
+/*    --color-violet: #8b5cf6;*/
+/*    --color-lime: #d6ff3d;*/
+/*    --color-magenta: #ff2e88;*/
+/*}*/
+
+/*html,*/
+/*body {*/
+/*    background: var(--color-void);*/
+/*    color: var(--color-ink);*/
+/*    overflow-x: hidden;*/
+/*}*/
+
+/*body {*/
+/*    font-family: var(--font-sans);*/
+/*    cursor: none;*/
+/*}*/
+
+/*a,*/
+/*button {*/
+/*    cursor: none;*/
+/*}*/
+
+/*@media (max-width: 768px) {*/
+/*    body,*/
+/*    a,*/
+/*    button {*/
+/*        cursor: auto;*/
+/*    }*/
+/*}*/
+
+/*::selection {*/
+/*    background: rgba(139, 92, 246, 0.35);*/
+/*    color: var(--color-ink);*/
+/*}*/
+
+/*::-webkit-scrollbar {*/
+/*    width: 4px;*/
+/*}*/
+/*::-webkit-scrollbar-track {*/
+/*    background: var(--color-void);*/
+/*}*/
+/*::-webkit-scrollbar-thumb {*/
+/*    background: rgba(139, 92, 246, 0.4);*/
+/*    border-radius: 2px;*/
+/*}*/
+/*::-webkit-scrollbar-thumb:hover {*/
+/*    background: rgba(139, 92, 246, 0.7);*/
+/*}*/
+
+
+
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+  Design system v2 — "Ultraviolet Ink"
+  Disciplined maximalism: near-black + warm ink white + a single
+  jewel-tone signal color, with a rare crimson used only for emphasis.
+  Legacy tokens (plasma/cyan/magenta) are aliased to the new palette
+  so sections not yet rebuilt still render coherently — drop the
+  aliases once every section is redone.
+*/
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --font-sans: var(--font-inter);
+    --font-display: var(--font-syne);
+    --font-mono: var(--font-jetbrains-mono);
+
+    --color-void: #08070a;
+    --color-panel: #121116;
+    --color-ink: #f3f1ec;
+    --color-signal: #5b3fe0;
+    --color-crimson: #e8442c;
+    --color-gold: #c9a227;
+
+    /* legacy aliases */
+    --color-plasma: var(--color-ink);
+    --color-cyan: var(--color-signal);
+    --color-magenta: var(--color-crimson);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+    background: var(--color-void);
+    color: var(--color-ink);
+    overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-sans);
+    cursor: none;
+}
+
+a,
+button {
+    cursor: none;
+}
+
+@media (max-width: 768px) {
+    body,
+    a,
+    button {
+        cursor: auto;
+    }
+}
+
+::selection {
+    background: rgba(91, 63, 224, 0.35);
+    color: var(--color-ink);
+}
+
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(91, 63, 224, 0.4);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(91, 63, 224, 0.7);
+}
+
+@keyframes marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Mobile-friendly enhancements */
+@media (max-width: 768px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    
+    input, textarea, button {
+        font-size: 16px; /* Prevents iOS zoom on focus */
+    }
+}
+
+/* Ensure images and media don't overflow on mobile */
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
 }
