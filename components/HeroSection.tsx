@@ -75,7 +75,7 @@ const floatingSkills = [
 // Deterministic positions — rounded to integers to avoid float precision mismatch
 const orbPositions = floatingSkills.map((_, i) => {
     const angle = (i / floatingSkills.length) * Math.PI * 2;
-    const radius = 280 + ((i * 137) % 120);
+    const radius = 340 + ((i * 137) % 100);
     return {
         x: Math.round(Math.cos(angle) * radius),
         y: Math.round(Math.sin(angle) * radius),
@@ -167,7 +167,7 @@ export default function HeroSection() {
     }, []);
 
     return (
-        <section ref={sectionRef} className="relative min-h-0 md:min-h-screen flex flex-col items-center justify-start md:justify-center pt-20 md:pt-0 pb-6 md:pb-0 px-4 sm:px-6 z-10 overflow-hidden">
+        <section ref={sectionRef} className="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center pt-24 md:pt-28 pb-8 md:pb-12 px-4 sm:px-6 z-10 overflow-hidden">
             {/* floatOrb keyframe */}
             <style>{`
                 @keyframes floatOrb {
@@ -182,7 +182,7 @@ export default function HeroSection() {
                 return (
                     <div
                         key={skill}
-                        className="skill-orb absolute hidden lg:flex items-center justify-center px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-medium opacity-0"
+                        className="skill-orb absolute hidden lg:flex items-center justify-center px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider font-medium opacity-0 pointer-events-none"
                         style={{
                             left: `calc(50% + ${pos.x}px)`,
                             top: `calc(50% + ${pos.y}px)`,
@@ -198,7 +198,7 @@ export default function HeroSection() {
             })}
 
             {/* Terminal Window wrapped in ShineBorder */}
-            <div className="mt-2 sm:mt-0 mb-6 sm:mb-10 w-full max-w-xl px-1 sm:px-0">
+            <div className="mt-2 sm:mt-0 mb-4 sm:mb-6 w-full max-w-md md:max-w-lg px-1 sm:px-0">
                 <ShineBorder
                     borderWidth={2}
                     duration={3}
@@ -212,14 +212,14 @@ export default function HeroSection() {
                             boxShadow: "0 25px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03)",
                         }}
                     >
-                        <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-3" style={{ borderBottom: "1px solid rgba(232,228,220,0.06)" }}>
+                        <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5" style={{ borderBottom: "1px solid rgba(232,228,220,0.06)" }}>
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#FF5F56" }} />
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#FFBD2E" }} />
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#27C93F" }} />
                             <span className="ml-2 sm:ml-3 text-[9px] sm:text-[10px] text-plasma/30 uppercase tracking-wider truncate">nisarg.solanki — zsh</span>
                         </div>
 
-                        <div className="px-3 sm:px-5 py-4 sm:py-5 font-mono text-[11px] sm:text-xs md:text-sm leading-relaxed min-h-[140px] sm:min-h-[180px]">
+                        <div className="px-3 sm:px-4 py-3 sm:py-4 font-mono text-[11px] sm:text-xs md:text-xs leading-relaxed min-h-[120px] sm:min-h-[145px]">
                             {typedLines.map((line, i) => (
                                 <div key={i} className="flex">
                                     <span className="text-cyan/50 mr-2 sm:mr-3 select-none shrink-0">{String(i + 1).padStart(2, "0")}</span>
@@ -243,22 +243,22 @@ export default function HeroSection() {
             {showContent && (
                 <>
                     <h1 className="hero-name text-center opacity-0">
-                        <span className="block text-[clamp(36px,12vw,160px)] font-bold leading-[0.9] tracking-[-0.04em] text-plasma">
+                        <span className="block text-[clamp(32px,6.5vw,96px)] font-bold leading-[0.95] tracking-[-0.04em] text-plasma">
                             <ScrambleText text="NISARG" delay={0} />
                         </span>
-                        <span className="block text-[clamp(36px,12vw,160px)] font-bold leading-[0.9] tracking-[-0.04em] text-transparent bg-clip-text bg-gradient-to-r from-cyan via-plasma to-magenta">
+                        <span className="block text-[clamp(32px,6.5vw,96px)] font-bold leading-[0.95] tracking-[-0.04em] text-transparent bg-clip-text bg-gradient-to-r from-cyan via-plasma to-magenta">
                             <ScrambleText text="SOLANKI" delay={400} />
                         </span>
                     </h1>
 
-                    <p className="hero-sub mt-4 sm:mt-8 text-sm sm:text-base md:text-lg text-plasma/50 max-w-lg text-center leading-relaxed opacity-0 px-4">
+                    <p className="hero-sub mt-3 sm:mt-4 text-xs sm:text-sm md:text-base text-plasma/60 max-w-md text-center leading-relaxed opacity-0 px-4">
                         Java Backend Developer crafting intelligent systems that scale
                     </p>
 
-                    <div className="hero-cta flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 sm:mt-10 opacity-0 w-full sm:w-auto px-4 sm:px-0">
+                    <div className="hero-cta flex flex-col sm:flex-row gap-3 sm:gap-4 mt-5 sm:mt-6 opacity-0 w-full sm:w-auto px-4 sm:px-0">
                         <button
                             onClick={() => scrollTo("#projects")}
-                            className="group relative px-8 py-3.5 rounded-full text-sm font-medium tracking-wide overflow-hidden text-center"
+                            className="group relative px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide overflow-hidden text-center"
                             style={{ background: "rgba(0,240,255,0.08)", border: "1px solid rgba(0,240,255,0.25)" }}
                         >
                             <span className="relative z-10 text-cyan group-hover:text-void transition-colors duration-300">View Projects</span>
@@ -266,20 +266,18 @@ export default function HeroSection() {
                         </button>
                         <button
                             onClick={() => scrollTo("#contact")}
-                            className="px-8 py-3.5 rounded-full text-sm font-medium tracking-wide text-plasma/60 hover:text-plasma transition-colors duration-300 text-center"
+                            className="px-7 py-3 rounded-full text-xs sm:text-sm font-medium tracking-wide text-plasma/60 hover:text-plasma transition-colors duration-300 text-center"
                             style={{ border: "1px solid rgba(232,228,220,0.12)" }}
                         >
                             Contact Me
                         </button>
                     </div>
-                </>
-            )}
 
-            {showContent && (
-                <div className="mt-4 sm:mt-6 md:mt-0 md:absolute md:bottom-8 left-1/2 md:-translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
-                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-plasma/30">Scroll</span>
-                    <div className="w-px h-6 sm:h-8 bg-gradient-to-b from-cyan/50 to-transparent" />
-                </div>
+                    <div className="mt-6 md:mt-8 flex flex-col items-center gap-1.5 opacity-60">
+                        <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-plasma/30">Scroll</span>
+                        <div className="w-px h-5 sm:h-6 bg-gradient-to-b from-cyan/50 to-transparent" />
+                    </div>
+                </>
             )}
         </section>
     );

@@ -168,7 +168,7 @@ export default function Navigation() {
         <>
             <nav
                 ref={navRef}
-                className="fixed top-0 left-0 right-0 z-[100] px-6 md:px-12 py-5 flex items-center justify-between opacity-0"
+                className="fixed top-0 left-0 right-0 z-[100] px-6 md:px-12 py-4 flex items-center justify-between opacity-0 backdrop-blur-md bg-[rgba(8,7,10,0.7)] border-b border-white/[0.04]"
             >
                 <a
                     href="#"
