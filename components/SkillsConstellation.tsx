@@ -7,18 +7,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const skills = [
-    { name: "Java", level: 95, color: "#E76F00" },
-    { name: "Spring Boot", level: 92, color: "#6DB33F" },
-    { name: "LangChain4j", level: 88, color: "#00F0FF" },
-    { name: "RAG", level: 85, color: "#FF006E" },
-    { name: "MySQL", level: 90, color: "#00758F" },
-    { name: "Kafka", level: 80, color: "#FFD700" },
-    { name: "Docker", level: 82, color: "#2496ED" },
-    { name: "React.js", level: 78, color: "#61DAFB" },
-    { name: "Next.js", level: 75, color: "#E8E4DC" },
+    { name: "Java", level: 85, color: "#E76F00" },
+    { name: "Spring Boot", level: 80, color: "#6DB33F" },
+    { name: "Microservices", level: 60, color: "#DC382D" },
+    { name: "Spring Ai", level: 93, color: "#E8E4DC" },
+    { name: "LangChain4j", level: 90, color: "#00F0FF" },
+    { name: "Agent Scope", level: 70, color: "#E8E4DC" },
+    { name: "RAG", level: 87, color: "#FF006E" },
+    { name: "MySQL", level: 75, color: "#00758F" },
+    { name: "Kafka", level: 60, color: "#FFD700" },
+    { name: "Docker", level: 70, color: "#2496ED" },
+    { name: "React.js", level: 60, color: "#61DAFB" },
+    { name: "Next.js", level: 55, color: "#E8E4DC" },
     { name: "Qdrant", level: 83, color: "#DC382D" },
     { name: "Git", level: 90, color: "#F05032" },
-    { name: "REST APIs", level: 94, color: "#00F0FF" },
+    { name: "REST APIs", level: 95, color: "#00F0FF" },
 ];
 
 export default function SkillsConstellation() {

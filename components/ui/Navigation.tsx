@@ -315,7 +315,7 @@ export default function Navigation() {
     };
 
     return (
-        <nav ref={navRef} className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] opacity-0">
+        <nav ref={navRef} className="absolute top-5 left-1/2 -translate-x-1/2 z-50 opacity-0">
             <div
                 className={`flex items-center gap-8 rounded-full transition-all duration-500 ${
                     condensed ? "px-6 py-3" : "px-8 py-4"

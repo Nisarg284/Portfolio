@@ -14,8 +14,9 @@ import {
 } from "lucide-react";
 
 const techItems = [
-    { name: "Java 21", icon: Code2, color: "#ED8B00" },
+    { name: "Java 25", icon: Code2, color: "#ED8B00" },
     { name: "Spring Boot", icon: Server, color: "#6DB33F" },
+    { name: "Microservices", icon: Boxes, color: "#2496ED" },
     { name: "Spring AI", icon: Cpu, color: "#00F0FF" },
     { name: "LangChain4j", icon: Workflow, color: "#FF006E" },
     { name: "Kafka", icon: Layers, color: "#231F20" },
@@ -25,6 +26,7 @@ const techItems = [
     { name: "MySQL", icon: Database, color: "#4479A1" },
     { name: "REST APIs", icon: Terminal, color: "#10B981" },
     { name: "RAG Architecture", icon: Zap, color: "#FFD700" },
+    { name: "Agent Scope", icon: Cpu, color: "#00F0FF" },
 ];
 
 export default function TechMarquee() {
