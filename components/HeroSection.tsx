@@ -216,7 +216,7 @@ export default function HeroSection() {
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#FF5F56" }} />
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#FFBD2E" }} />
                             <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full" style={{ background: "#27C93F" }} />
-                            <span className="ml-2 sm:ml-3 text-[9px] sm:text-[10px] text-plasma/30 uppercase tracking-wider truncate">nisarg.solanki — zsh</span>
+                            <span className="ml-2 sm:ml-3 text-[9px] sm:text-[10px] text-plasma/30 uppercase tracking-wider truncate">nisarg.solanki — Shell</span>
                         </div>
 
                         <div className="px-3 sm:px-4 py-3 sm:py-4 font-mono text-[11px] sm:text-xs md:text-xs leading-relaxed min-h-[120px] sm:min-h-[145px]">
@@ -224,7 +224,7 @@ export default function HeroSection() {
                                 <div key={i} className="flex">
                                     <span className="text-cyan/50 mr-2 sm:mr-3 select-none shrink-0">{String(i + 1).padStart(2, "0")}</span>
                                     <span className="text-plasma/70 break-all sm:break-normal">
-                                      {line}
+                                        {line}
                                         {i === currentLine && <span className="inline-block w-1.5 sm:w-2 h-3.5 sm:h-4 bg-cyan/60 ml-0.5 animate-pulse" />}
                                     </span>
                                 </div>
