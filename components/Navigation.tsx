@@ -108,11 +108,25 @@ export default function Navigation() {
     const lastScrollY = useRef(0);
 
     useEffect(() => {
-        gsap.fromTo(
-            navRef.current,
-            { y: -30, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, delay: 0.3, ease: "power3.out" }
-        );
+        if (navRef.current) {
+            gsap.fromTo(
+                navRef.current,
+                { y: -30, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    delay: 0.2,
+                    ease: "power3.out",
+                    onComplete: () => {
+                        if (navRef.current) {
+                            navRef.current.style.transform = "";
+                            navRef.current.style.opacity = "";
+                        }
+                    },
+                }
+            );
+        }
     }, []);
 
     // Detect scroll direction: hide when scrolling down, show when scrolling up
@@ -186,7 +200,12 @@ export default function Navigation() {
     const scrollTo = (e: React.MouseEvent, id: string) => {
         e.preventDefault();
         setMobileOpen(false);
-        document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+        const element = document.querySelector(id);
+        if (element) {
+            const yOffset = -70;
+            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: "smooth" });
+        }
     };
 
     return (
