@@ -103,6 +103,9 @@ export default function Navigation() {
     const navRef = useRef<HTMLElement>(null);
     const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const [visible, setVisible] = useState(true);
+    const [scrolled, setScrolled] = useState(false);
+    const lastScrollY = useRef(0);
 
     useEffect(() => {
         gsap.fromTo(
@@ -110,6 +113,28 @@ export default function Navigation() {
             { y: -30, opacity: 0 },
             { y: 0, opacity: 1, duration: 1, delay: 0.3, ease: "power3.out" }
         );
+    }, []);
+
+    // Detect scroll direction: hide when scrolling down, show when scrolling up
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+
+            setScrolled(currentScrollY > 50);
+
+            if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+                // Scrolling down
+                setVisible(false);
+            } else {
+                // Scrolling up or at top
+                setVisible(true);
+            }
+
+            lastScrollY.current = currentScrollY;
+        };
+
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     // Lock body scroll when mobile menu is open
@@ -168,7 +193,13 @@ export default function Navigation() {
         <>
             <nav
                 ref={navRef}
-                className="absolute top-0 left-0 right-0 z-50 px-6 md:px-12 py-5 flex items-center justify-between opacity-0"
+                className={`fixed top-0 left-0 right-0 z-[100] px-6 md:px-12 py-4 flex items-center justify-between transition-all duration-300 ease-out ${
+                    visible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
+                } ${
+                    scrolled
+                        ? "backdrop-blur-md bg-[rgba(8,7,10,0.85)] border-b border-white/[0.06] shadow-lg"
+                        : "bg-transparent border-transparent"
+                }`}
             >
                 <a
                     href="#"

@@ -262,6 +262,8 @@ export default function Navigation() {
     const navRef = useRef<HTMLElement>(null);
     const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
     const [condensed, setCondensed] = useState(false);
+    const [visible, setVisible] = useState(true);
+    const lastScrollY = useRef(0);
 
     useEffect(() => {
         gsap.fromTo(
@@ -272,7 +274,18 @@ export default function Navigation() {
     }, []);
 
     useEffect(() => {
-        const onScroll = () => setCondensed(window.scrollY > 60);
+        const onScroll = () => {
+            const currentScrollY = window.scrollY;
+            setCondensed(currentScrollY > 60);
+
+            if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+                setVisible(false);
+            } else {
+                setVisible(true);
+            }
+            lastScrollY.current = currentScrollY;
+        };
+
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
@@ -315,7 +328,12 @@ export default function Navigation() {
     };
 
     return (
-        <nav ref={navRef} className="absolute top-5 left-1/2 -translate-x-1/2 z-50 opacity-0">
+        <nav
+            ref={navRef}
+            className={`fixed top-5 left-1/2 -translate-x-1/2 z-[100] transition-all duration-300 ease-out ${
+                visible ? "translate-y-0 opacity-100" : "-translate-y-20 opacity-0 pointer-events-none"
+            }`}
+        >
             <div
                 className={`flex items-center gap-8 rounded-full transition-all duration-500 ${
                     condensed ? "px-6 py-3" : "px-8 py-4"
