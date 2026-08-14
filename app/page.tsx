@@ -28,7 +28,7 @@ export default function Home() {
             <main className="relative z-10">
                 <HeroSection />
                 <TechMarquee />
-                <AboutSection />
+                {/* <AboutSection /> */}
                 <SectionDivider />
                 <ProjectsSection />
                 <SectionDivider />
