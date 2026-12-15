@@ -9,13 +9,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const experiences = [
     {
-        role: "Android Developer Intern",
+        role: "Java Developer Intern",
         company: "MySphere Infotech",
         period: "Jan 2026 – May 2026",
         points: [
-            "Developed Travel Talk and HomeBuddy Android apps with real-time data sync",
-            "Integrated REST APIs using Retrofit & OkHttp with JWT auth",
-            "Collaborated on API contract design and wrote unit tests",
+            "Built RESTful APIs in Java and Spring Boot with request validation, centralized exception handling, and layered service components.",
+            "Modeled entity relationships and wrote repository queries using Spring Data JPA, Hibernate, and SQL; handled schema changes while maintaining data consistency.",
+            "Wrote unit and integration tests with JUnit and Mockito, tested APIs in Postman, coordinated API contracts with frontend engineers, and participated in code reviews and troubleshooting.",
         ],
     },
 ];
