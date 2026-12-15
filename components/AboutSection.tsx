@@ -57,9 +57,10 @@ export default function AboutSection() {
                         <ShineBorder borderWidth={2} duration={4} color="var(--color-signal)" className="h-full">
                             <div className="relative aspect-[3/4] md:aspect-auto md:h-full min-h-[300px] rounded-xl overflow-hidden group">
                                 <Image
-                                    src="/portrait.jpg"
+                                    src="/portrait.png"
                                     alt="Nisarg Solanki"
                                     fill
+                                    loading="eager"
                                     className="object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
                                     sizes="(max-width: 768px) 100vw, 33vw"
                                 />
